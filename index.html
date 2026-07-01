@@ -1,0 +1,5001 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desktop Universe</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========================= -->
+<!-- Desktop -->
+<!-- ========================= -->
+
+<div id="desktop">
+
+    <!-- Wallpaper -->
+    <div id="wallpaper"></div>
+
+    <!-- Background Overlay -->
+    <div id="overlay"></div>
+
+    <!-- ========================= -->
+    <!-- Desktop Icons -->
+    <!-- ========================= -->
+
+    <div id="desktop-icons">
+
+        <div class="icon" id="computer">
+            <div class="icon-img">💻</div>
+            <div class="icon-text">Computer</div>
+        </div>
+
+        <div class="icon" id="browser">
+            <div class="icon-img">🌐</div>
+            <div class="icon-text">Browser</div>
+        </div>
+
+        <div class="icon" id="paint">
+            <div class="icon-img">🎨</div>
+            <div class="icon-text">Paint</div>
+        </div>
+
+        <div class="icon" id="maze">
+            <div class="icon-img">🏰</div>
+            <div class="icon-text">Maze</div>
+        </div>
+
+        <div class="icon" id="vending">
+            <div class="icon-img">🥤</div>
+            <div class="icon-text">Vending</div>
+        </div>
+
+        <div class="icon" id="sky">
+            <div class="icon-img">☁️</div>
+            <div class="icon-text">Sky</div>
+        </div>
+
+        <div class="icon" id="recycle">
+            <div class="icon-img">🗑️</div>
+            <div class="icon-text">Recycle Bin</div>
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Notification -->
+    <!-- ========================= -->
+
+    <div id="notification-area"></div>
+
+    <!-- ========================= -->
+    <!-- Window Layer -->
+    <!-- (Part 3 sẽ dùng) -->
+    <!-- ========================= -->
+
+    <div id="window-layer"></div>
+
+</div>
+
+<!-- ========================= -->
+<!-- Taskbar -->
+<!-- ========================= -->
+
+<div id="taskbar">
+
+    <!-- Left -->
+
+    <div id="taskbar-left">
+
+        <button id="start-button">
+            ⊞
+        </button>
+
+        <button class="task-icon">
+            🔍
+        </button>
+
+        <button class="task-icon">
+            📁
+        </button>
+
+        <button class="task-icon">
+            🌐
+        </button>
+
+    </div>
+
+    <!-- Center -->
+
+    <div id="taskbar-center">
+
+        <span id="running-apps"></span>
+
+    </div>
+
+    <!-- Right -->
+
+    <div id="taskbar-right">
+
+        <span id="wifi">📶</span>
+
+        <span id="volume">🔊</span>
+
+        <span id="battery">🔋</span>
+
+        <div id="clock-box">
+
+            <div id="clock">
+                00:00
+            </div>
+
+            <div id="date">
+                01/01/2026
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- Start Menu (Part 2) -->
+<!-- ========================= -->
+
+<div id="start-menu">
+
+    <div class="start-header">
+        Desktop Universe
+    </div>
+
+    <div class="start-apps">
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- Context Menu -->
+<!-- (Part sau) -->
+<!-- ========================= -->
+
+<div id="context-menu">
+
+    <div class="context-item">
+        Refresh
+    </div>
+
+    <div class="context-item">
+        Settings
+    </div>
+
+    <div class="context-item">
+        Personalize
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- Loading Screen -->
+<!-- ========================= -->
+
+<div id="loading-screen">
+
+    <h1>
+        Desktop Universe
+    </h1>
+
+    <div id="loading-bar">
+
+        <div id="loading-progress"></div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- Audio -->
+<!-- ========================= -->
+
+<audio id="clickSound"></audio>
+
+<audio id="startupSound"></audio>
+
+<audio id="notificationSound"></audio>
+
+<!-- ========================= -->
+<!-- Script -->
+<!-- ========================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>/* =========================================================
+   Desktop Universe
+   Part 1B-1
+   Reset + Wallpaper + Desktop + Overlay
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    user-select:none;
+    -webkit-user-select:none;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body{
+    background:#000;
+}
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+#desktop{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* =========================================================
+   WALLPAPER
+========================================================= */
+
+#wallpaper{
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        160deg,
+        #6a9cff 0%,
+        #7bb6ff 25%,
+        #9fc8ff 45%,
+        #89b2ff 70%,
+        #5c8dff 100%
+    );
+
+    background-size:300% 300%;
+
+    animation:
+        wallpaperMove 18s ease infinite;
+
+    z-index:0;
+
+}
+
+/* =========================================================
+   BACKGROUND LIGHT
+========================================================= */
+
+#wallpaper::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:900px;
+    height:900px;
+
+    left:-250px;
+    top:-220px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,255,255,.45),
+        rgba(255,255,255,0)
+    );
+
+    filter:blur(25px);
+
+}
+
+#wallpaper::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:700px;
+    height:700px;
+
+    right:-180px;
+    bottom:-180px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,255,255,.20),
+        rgba(255,255,255,0)
+    );
+
+    filter:blur(40px);
+
+}
+
+/* =========================================================
+   GLASS OVERLAY
+========================================================= */
+
+#overlay{
+
+    position:absolute;
+    inset:0;
+
+    background:
+
+    linear-gradient(
+        rgba(255,255,255,.05),
+        rgba(255,255,255,.02)
+    );
+
+    backdrop-filter:blur(1px);
+
+    pointer-events:none;
+
+    z-index:1;
+
+}
+
+/* =========================================================
+   PARTICLE LAYER
+   (sẽ dùng ở Part sau)
+========================================================= */
+
+#particles{
+
+    position:absolute;
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:2;
+
+}
+
+/* =========================================================
+   WINDOW LAYER
+========================================================= */
+
+#window-layer{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:60;
+
+    pointer-events:none;
+
+}
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+#notification-area{
+
+    position:absolute;
+
+    top:20px;
+    right:20px;
+
+    width:340px;
+
+    z-index:150;
+
+}
+
+/* =========================================================
+   START MENU
+========================================================= */
+
+#start-menu{
+
+    position:absolute;
+
+    left:50%;
+    bottom:80px;
+
+    transform:
+        translateX(-50%)
+        scale(.9);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    width:620px;
+    height:560px;
+
+    border-radius:24px;
+
+    background:
+        rgba(255,255,255,.18);
+
+    backdrop-filter:blur(30px);
+
+    border:
+        1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.35);
+
+    z-index:200;
+
+    transition:.35s;
+
+}
+
+/* =========================================================
+   CONTEXT MENU
+========================================================= */
+
+#context-menu{
+
+    position:absolute;
+
+    display:none;
+
+    min-width:220px;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    background:
+        rgba(255,255,255,.18);
+
+    backdrop-filter:blur(25px);
+
+    border:
+        1px solid rgba(255,255,255,.22);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25);
+
+    z-index:500;
+
+}
+
+/* =========================================================
+   LOADING SCREEN
+========================================================= */
+
+#loading-screen{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:35px;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        140deg,
+        #5d8fff,
+        #7ab6ff,
+        #96cfff
+    );
+
+    z-index:99999;
+
+}
+
+#loading-screen h1{
+
+    font-size:46px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-shadow:
+        0 5px 18px rgba(0,0,0,.25);
+
+}
+
+#loading-bar{
+
+    width:360px;
+    height:10px;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    background:
+        rgba(255,255,255,.25);
+
+}
+
+#loading-progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:white;
+
+    border-radius:999px;
+
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes wallpaperMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}/* =========================================================
+   Part 1B-2
+   Desktop Icons
+========================================================= */
+
+#desktop-icons{
+
+    position:absolute;
+
+    top:20px;
+    left:20px;
+
+    display:grid;
+
+    grid-template-columns:repeat(1,100px);
+
+    gap:18px;
+
+    z-index:20;
+
+}
+
+/* ========================= */
+
+.icon{
+
+    width:90px;
+
+    padding:10px 6px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:
+    transform .25s,
+    background .25s,
+    box-shadow .25s;
+
+}
+
+/* Hover */
+
+.icon:hover{
+
+    background:
+    rgba(255,255,255,.18);
+
+    backdrop-filter:blur(12px);
+
+    transform:
+    translateY(-4px);
+
+    box-shadow:
+    0 8px 22px rgba(0,0,0,.18);
+
+}
+
+/* Click */
+
+.icon:active{
+
+    transform:
+    scale(.93);
+
+}
+
+/* ========================= */
+
+.icon-img{
+
+    width:62px;
+    height:62px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:42px;
+
+    border-radius:18px;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.22),
+    rgba(255,255,255,.08)
+    );
+
+    border:
+
+    1px solid rgba(255,255,255,.22);
+
+    box-shadow:
+
+    inset 0 1px 2px rgba(255,255,255,.35),
+
+    0 10px 20px rgba(0,0,0,.18);
+
+    transition:
+    .25s;
+
+}
+
+/* Hover icon */
+
+.icon:hover .icon-img{
+
+    transform:
+    scale(1.08);
+
+}
+
+/* ========================= */
+
+.icon-text{
+
+    margin-top:8px;
+
+    font-size:13px;
+
+    color:white;
+
+    text-align:center;
+
+    text-shadow:
+
+    0 2px 4px rgba(0,0,0,.5);
+
+    line-height:1.2;
+
+    width:100%;
+
+    word-break:break-word;
+
+}
+
+/* ========================= */
+/* Selected */
+/* (JS sẽ dùng ở Part 1C) */
+/* ========================= */
+
+.icon.selected{
+
+    background:
+
+    rgba(255,255,255,.22);
+
+    border:
+
+    1px solid rgba(255,255,255,.25);
+
+}
+
+/* ========================= */
+/* Double Click Animation */
+/* ========================= */
+
+@keyframes iconPop{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.12);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+.icon.open{
+
+    animation:
+
+    iconPop .28s ease;
+
+}
+
+/* ========================= */
+/* Floating Animation */
+/* ========================= */
+
+.icon{
+
+    animation:
+
+    floatIcon 4s ease-in-out infinite;
+
+}
+
+.icon:nth-child(2){
+
+    animation-delay:.4s;
+
+}
+
+.icon:nth-child(3){
+
+    animation-delay:.8s;
+
+}
+
+.icon:nth-child(4){
+
+    animation-delay:1.2s;
+
+}
+
+.icon:nth-child(5){
+
+    animation-delay:1.6s;
+
+}
+
+.icon:nth-child(6){
+
+    animation-delay:2s;
+
+}
+
+.icon:nth-child(7){
+
+    animation-delay:2.4s;
+
+}
+
+@keyframes floatIcon{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-3px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ========================= */
+/* Glow */
+/* ========================= */
+
+.icon:hover .icon-img{
+
+    box-shadow:
+
+    0 0 18px rgba(255,255,255,.45),
+
+    0 10px 22px rgba(0,0,0,.2);
+
+}
+
+/* ========================= */
+/* Responsive */
+/* ========================= */
+
+@media(max-width:700px){
+
+    #desktop-icons{
+
+        grid-template-columns:repeat(2,90px);
+
+        gap:15px;
+
+    }
+
+    .icon{
+
+        width:82px;
+
+    }
+
+    .icon-img{
+
+        width:56px;
+        height:56px;
+
+        font-size:36px;
+
+    }
+
+}/* =========================================================
+   Part 1B-3
+   Taskbar (Windows 11 Style)
+========================================================= */
+
+#taskbar{
+
+    position:fixed;
+
+    left:50%;
+    bottom:12px;
+
+    transform:translateX(-50%);
+
+    width:96%;
+    max-width:1400px;
+
+    height:62px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 14px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.16);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.25),
+        inset 0 1px 0 rgba(255,255,255,.25);
+
+    z-index:300;
+
+}
+
+/* ==================================== */
+
+#taskbar-left,
+#taskbar-center,
+#taskbar-right{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+}
+
+/* ==================================== */
+
+#taskbar-center{
+
+    flex:1;
+
+    justify-content:center;
+
+}
+
+#taskbar-right{
+
+    justify-content:flex-end;
+
+}
+
+/* ==================================== */
+/* Buttons */
+/* ==================================== */
+
+#start-button,
+.task-icon{
+
+    width:44px;
+    height:44px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    color:white;
+
+    background:rgba(255,255,255,.10);
+
+    transition:
+        transform .2s,
+        background .2s,
+        box-shadow .2s;
+
+}
+
+#start-button:hover,
+.task-icon:hover{
+
+    transform:translateY(-2px);
+
+    background:rgba(255,255,255,.22);
+
+    box-shadow:
+        0 6px 18px rgba(0,0,0,.18);
+
+}
+
+#start-button:active,
+.task-icon:active{
+
+    transform:scale(.92);
+
+}
+
+/* ==================================== */
+/* Running Apps */
+/* ==================================== */
+
+#running-apps{
+
+    display:flex;
+    gap:8px;
+
+}
+
+/* ==================================== */
+/* Right Panel */
+/* ==================================== */
+
+#wifi,
+#volume,
+#battery{
+
+    width:34px;
+    height:34px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    color:white;
+
+    transition:.25s;
+
+}
+
+#wifi:hover,
+#volume:hover,
+#battery:hover{
+
+    background:rgba(255,255,255,.18);
+
+}
+
+/* ==================================== */
+/* Clock */
+/* ==================================== */
+
+#clock-box{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-end;
+
+    justify-content:center;
+
+    min-width:82px;
+
+    padding:4px 8px;
+
+    border-radius:12px;
+
+    transition:.25s;
+
+}
+
+#clock-box:hover{
+
+    background:rgba(255,255,255,.14);
+
+}
+
+#clock{
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+}
+
+#date{
+
+    color:rgba(255,255,255,.82);
+
+    font-size:11px;
+
+    margin-top:2px;
+
+}
+
+/* ==================================== */
+/* Divider */
+/* ==================================== */
+
+.task-divider{
+
+    width:1px;
+
+    height:26px;
+
+    background:rgba(255,255,255,.18);
+
+}
+
+/* ==================================== */
+/* Animation */
+/* ==================================== */
+
+@keyframes taskbarAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateX(-50%)
+        translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateX(-50%)
+        translateY(0);
+
+    }
+
+}
+
+#taskbar{
+
+    animation:
+    taskbarAppear .6s ease;
+
+}
+
+/* ==================================== */
+/* Responsive */
+/* ==================================== */
+
+@media(max-width:900px){
+
+    #taskbar{
+
+        width:98%;
+
+        height:58px;
+
+    }
+
+    #taskbar-left{
+
+        gap:6px;
+
+    }
+
+    .task-icon{
+
+        width:40px;
+        height:40px;
+
+        font-size:18px;
+
+    }
+
+    #start-button{
+
+        width:40px;
+        height:40px;
+
+    }
+
+    #date{
+
+        display:none;
+
+    }
+
+}/* =========================================================
+   Part 1B-4
+   Start Menu + Context Menu + Loading + Utility
+========================================================= */
+
+/* =========================================
+   START MENU
+========================================= */
+
+.start-header{
+
+    height:65px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:26px;
+
+    font-weight:700;
+
+    color:white;
+
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+.start-apps{
+
+    padding:20px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:18px;
+
+}
+
+/* App */
+
+.start-app{
+
+    height:90px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    cursor:pointer;
+
+    background:rgba(255,255,255,.08);
+
+    transition:.25s;
+
+}
+
+.start-app:hover{
+
+    transform:translateY(-5px);
+
+    background:rgba(255,255,255,.18);
+
+}
+
+.start-app span{
+
+    font-size:34px;
+
+}
+
+.start-app p{
+
+    margin-top:8px;
+
+    font-size:13px;
+
+}
+
+/* =========================================
+   SHOW START MENU
+========================================= */
+
+#start-menu.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:
+    translateX(-50%)
+    scale(1);
+
+}
+
+/* =========================================
+   CONTEXT MENU
+========================================= */
+
+.context-item{
+
+    padding:12px 18px;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    font-size:14px;
+
+}
+
+.context-item:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+#loading-progress{
+
+    animation:
+
+    loadingBar 2.5s linear forwards;
+
+}
+
+@keyframes loadingBar{
+
+    from{
+
+        width:0%;
+
+    }
+
+    to{
+
+        width:100%;
+
+    }
+
+}
+
+/* =========================================
+   FADE OUT
+========================================= */
+
+.fade-out{
+
+    animation:
+
+    fadeOut .6s forwards;
+
+}
+
+@keyframes fadeOut{
+
+    to{
+
+        opacity:0;
+
+        visibility:hidden;
+
+    }
+
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:rgba(255,255,255,.25);
+
+    border-radius:999px;
+
+}
+
+/* =========================================
+   Selection
+========================================= */
+
+::selection{
+
+    background:#8ec5ff;
+
+    color:white;
+
+}
+
+/* =========================================
+   Smooth
+========================================= */
+
+*{
+
+    scroll-behavior:smooth;
+
+}
+
+/* =========================================
+   Utility
+========================================= */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.flex{
+
+    display:flex !important;
+
+}
+
+.center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.glass{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+}
+
+/* =========================================
+   Fade Animation
+========================================= */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+.fadeIn{
+
+    animation:
+
+    fadeIn .4s;
+
+}
+
+/* =========================================
+   Scale Animation
+========================================= */
+
+@keyframes scaleIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+.scaleIn{
+
+    animation:
+
+    scaleIn .35s;
+
+}
+
+/* =========================================
+   End Part 1B
+========================================= *//* =========================================================
+   Desktop Universe
+   Part 1C-1
+   Init + Loading + Clock + Date
+========================================================= */
+
+"use strict";
+
+/* =========================================================
+   Elements
+========================================================= */
+
+const clock = document.getElementById("clock");
+const dateText = document.getElementById("date");
+
+const loadingScreen =
+document.getElementById("loading-screen");
+
+const loadingProgress =
+document.getElementById("loading-progress");
+
+/* =========================================================
+   Format Number
+========================================================= */
+
+function pad(number){
+
+    return String(number).padStart(2,"0");
+
+}
+
+/* =========================================================
+   Update Clock
+========================================================= */
+
+function updateClock(){
+
+    const now = new Date();
+
+    const hour = pad(now.getHours());
+    const minute = pad(now.getMinutes());
+
+    clock.textContent =
+    `${hour}:${minute}`;
+
+}
+
+/* =========================================================
+   Update Date
+========================================================= */
+
+function updateDate(){
+
+    const now = new Date();
+
+    const day = pad(now.getDate());
+
+    const month = pad(now.getMonth()+1);
+
+    const year = now.getFullYear();
+
+    dateText.textContent =
+    `${day}/${month}/${year}`;
+
+}
+
+/* =========================================================
+   Update Time
+========================================================= */
+
+function refreshTime(){
+
+    updateClock();
+
+    updateDate();
+
+}
+
+/* =========================================================
+   Loading
+========================================================= */
+
+window.addEventListener("load",()=>{
+
+    let percent = 0;
+
+    const timer = setInterval(()=>{
+
+        percent++;
+
+        loadingProgress.style.width =
+        percent + "%";
+
+        if(percent >= 100){
+
+            clearInterval(timer);
+
+            setTimeout(()=>{
+
+                loadingScreen.classList.add("fade-out");
+
+            },250);
+
+        }
+
+    },18);
+
+});
+
+/* =========================================================
+   Live Clock
+========================================================= */
+
+refreshTime();
+
+setInterval(refreshTime,1000);
+
+/* =========================================================
+   Greeting
+========================================================= */
+
+function greeting(){
+
+    const h = new Date().getHours();
+
+    if(h < 12){
+
+        console.log("☀️ Good Morning");
+
+    }
+
+    else if(h < 18){
+
+        console.log("🌤 Good Afternoon");
+
+    }
+
+    else{
+
+        console.log("🌙 Good Evening");
+
+    }
+
+}
+
+greeting();
+
+/* =========================================================
+   Wallpaper Ready
+========================================================= */
+
+console.log("Desktop Universe Started");
+
+/* =========================================================
+   End Part 1C-1
+========================================================= *//* =========================================================
+   Desktop Universe
+   Part 1C-2
+   Desktop Icons
+========================================================= */
+
+const desktop = document.getElementById("desktop");
+
+const icons =
+document.querySelectorAll(".icon");
+
+/* =========================================================
+   Remove Selection
+========================================================= */
+
+function clearSelection(){
+
+    icons.forEach(icon=>{
+
+        icon.classList.remove("selected");
+
+    });
+
+}
+
+/* =========================================================
+   Select Icon
+========================================================= */
+
+icons.forEach(icon=>{
+
+    icon.addEventListener("click",(event)=>{
+
+        event.stopPropagation();
+
+        clearSelection();
+
+        icon.classList.add("selected");
+
+    });
+
+});
+
+/* =========================================================
+   Click Desktop
+========================================================= */
+
+desktop.addEventListener("click",()=>{
+
+    clearSelection();
+
+});
+
+/* =========================================================
+   Double Click Animation
+========================================================= */
+
+icons.forEach(icon=>{
+
+    icon.addEventListener("dblclick",()=>{
+
+        icon.classList.add("open");
+
+        setTimeout(()=>{
+
+            icon.classList.remove("open");
+
+        },300);
+
+        openApplication(icon.id);
+
+    });
+
+});
+
+/* =========================================================
+   Fake Open App
+========================================================= */
+
+function openApplication(app){
+
+    switch(app){
+
+        case "computer":
+
+            notify("💻 Computer đang được phát triển...");
+            break;
+
+        case "browser":
+
+            notify("🌐 Browser sẽ xuất hiện ở Part sau.");
+            break;
+
+        case "paint":
+
+            notify("🎨 Paint sẽ có ở Part 6.");
+            break;
+
+        case "maze":
+
+            notify("🏰 Maze sẽ có ở Part 9.");
+            break;
+
+        case "vending":
+
+            notify("🥤 Vending Machine sẽ có ở Part 10.");
+            break;
+
+        case "sky":
+
+            notify("☁️ Sky Sandbox sẽ có ở Part 8.");
+            break;
+
+        case "recycle":
+
+            notify("🗑️ Recycle Bin hiện đang trống.");
+            break;
+
+        default:
+
+            notify("Ứng dụng chưa khả dụng.");
+
+    }
+
+}
+
+/* =========================================================
+   Notification
+========================================================= */
+
+function notify(text){
+
+    const area =
+    document.getElementById("notification-area");
+
+    const box =
+    document.createElement("div");
+
+    box.className = "glass fadeIn";
+
+    box.style.padding = "12px 16px";
+    box.style.marginBottom = "12px";
+    box.style.color = "white";
+    box.style.borderRadius = "14px";
+
+    box.textContent = text;
+
+    area.appendChild(box);
+
+    setTimeout(()=>{
+
+        box.style.opacity="0";
+        box.style.transform="translateX(40px)";
+        box.style.transition=".35s";
+
+    },2200);
+
+    setTimeout(()=>{
+
+        box.remove();
+
+    },2600);
+
+}
+
+/* =========================================================
+   Keyboard Shortcut
+========================================================= */
+
+document.addEventListener("keydown",(e)=>{
+
+    if(e.key==="Escape"){
+
+        clearSelection();
+
+    }
+
+});
+
+/* =========================================================
+   End Part 1C-2
+========================================================= *//* =========================================================
+   Desktop Universe
+   Part 1C-3
+   Start Menu + Context Menu
+========================================================= */
+
+const startButton =
+document.getElementById("start-button");
+
+const startMenu =
+document.getElementById("start-menu");
+
+const contextMenu =
+document.getElementById("context-menu");
+
+/* =========================================================
+   Start Menu
+========================================================= */
+
+let startOpened = false;
+
+function openStart(){
+
+    startMenu.classList.add("show");
+
+    startOpened = true;
+
+}
+
+function closeStart(){
+
+    startMenu.classList.remove("show");
+
+    startOpened = false;
+
+}
+
+function toggleStart(){
+
+    if(startOpened){
+
+        closeStart();
+
+    }else{
+
+        openStart();
+
+    }
+
+}
+
+/* Click Start */
+
+startButton.addEventListener("click",(event)=>{
+
+    event.stopPropagation();
+
+    toggleStart();
+
+});
+
+/* =========================================================
+   Close Start
+========================================================= */
+
+document.addEventListener("click",(event)=>{
+
+    if(
+        !startMenu.contains(event.target)
+        &&
+        event.target !== startButton
+    ){
+
+        closeStart();
+
+    }
+
+});
+
+/* =========================================================
+   ESC
+========================================================= */
+
+document.addEventListener("keydown",(e)=>{
+
+    if(e.key==="Escape"){
+
+        closeStart();
+
+        hideContext();
+
+    }
+
+});
+
+/* =========================================================
+   Context Menu
+========================================================= */
+
+desktop.addEventListener("contextmenu",(event)=>{
+
+    event.preventDefault();
+
+    showContext(
+        event.clientX,
+        event.clientY
+    );
+
+});
+
+/* ========================================================= */
+
+function showContext(x,y){
+
+    contextMenu.style.display="block";
+
+    contextMenu.style.left=x+"px";
+
+    contextMenu.style.top=y+"px";
+
+}
+
+/* ========================================================= */
+
+function hideContext(){
+
+    contextMenu.style.display="none";
+
+}
+
+/* ========================================================= */
+
+document.addEventListener("click",()=>{
+
+    hideContext();
+
+});
+
+/* =========================================================
+   Context Buttons
+========================================================= */
+
+const contextItems =
+document.querySelectorAll(".context-item");
+
+contextItems.forEach(item=>{
+
+    item.addEventListener("click",()=>{
+
+        const text =
+        item.textContent.trim();
+
+        switch(text){
+
+            case "Refresh":
+
+                notify("🔄 Desktop refreshed.");
+
+                break;
+
+            case "Settings":
+
+                notify("⚙️ Settings sẽ có ở Part 5.");
+
+                break;
+
+            case "Personalize":
+
+                notify("🎨 Wallpaper sẽ đổi được ở Part 5.");
+
+                break;
+
+        }
+
+        hideContext();
+
+    });
+
+});
+
+/* =========================================================
+   Start Apps (Demo)
+========================================================= */
+
+const startApps =
+document.querySelector(".start-apps");
+
+const apps=[
+
+["💻","Computer"],
+
+["🌐","Browser"],
+
+["🎨","Paint"],
+
+["☁️","Sky"],
+
+["🏰","Maze"],
+
+["🥤","Vending"],
+
+["⚙️","Settings"],
+
+["🗑️","Recycle"]
+
+];
+
+apps.forEach(app=>{
+
+    const div=document.createElement("div");
+
+    div.className="start-app";
+
+    div.innerHTML=`
+        <span>${app[0]}</span>
+        <p>${app[1]}</p>
+    `;
+
+    div.onclick=()=>{
+
+        notify(`${app[1]} đang được mở...`);
+
+        closeStart();
+
+    };
+
+    startApps.appendChild(div);
+
+});
+
+/* =========================================================
+   End Part 1C-3
+========================================================= *//* =========================================================
+   Desktop Universe
+   Part 1C-4
+   Effects + Local Storage + Utilities
+========================================================= */
+
+/* =========================================================
+   Ripple Effect
+========================================================= */
+
+desktop.addEventListener("click",(event)=>{
+
+    if(event.target.closest(".icon")) return;
+    if(event.target.closest("#taskbar")) return;
+    if(event.target.closest("#start-menu")) return;
+
+    const ripple=document.createElement("div");
+
+    ripple.style.position="absolute";
+    ripple.style.width="12px";
+    ripple.style.height="12px";
+    ripple.style.left=(event.clientX-6)+"px";
+    ripple.style.top=(event.clientY-6)+"px";
+    ripple.style.borderRadius="50%";
+    ripple.style.background="rgba(255,255,255,.45)";
+    ripple.style.pointerEvents="none";
+    ripple.style.transform="scale(0)";
+    ripple.style.transition="all .6s ease";
+    ripple.style.zIndex="999";
+
+    desktop.appendChild(ripple);
+
+    requestAnimationFrame(()=>{
+
+        ripple.style.transform="scale(18)";
+        ripple.style.opacity="0";
+
+    });
+
+    setTimeout(()=>{
+
+        ripple.remove();
+
+    },650);
+
+});
+
+/* =========================================================
+   Startup Effect
+========================================================= */
+
+setTimeout(()=>{
+
+    notify("✨ Welcome to Desktop Universe!");
+
+},900);
+
+/* =========================================================
+   Save Data
+========================================================= */
+
+const SAVE_KEY="desktop_universe";
+
+function saveData(data){
+
+    localStorage.setItem(
+        SAVE_KEY,
+        JSON.stringify(data)
+    );
+
+}
+
+function loadData(){
+
+    const data=localStorage.getItem(SAVE_KEY);
+
+    if(!data) return {};
+
+    try{
+
+        return JSON.parse(data);
+
+    }catch{
+
+        return {};
+
+    }
+
+}
+
+const appData=loadData();
+
+/* =========================================================
+   Theme
+========================================================= */
+
+if(!appData.theme){
+
+    appData.theme="light";
+
+    saveData(appData);
+
+}
+
+/* =========================================================
+   Random ID
+========================================================= */
+
+function randomID(length=8){
+
+    const chars=
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+    let result="";
+
+    for(let i=0;i<length;i++){
+
+        result+=chars[
+            Math.floor(Math.random()*chars.length)
+        ];
+
+    }
+
+    return result;
+
+}
+
+/* =========================================================
+   Clamp
+========================================================= */
+
+function clamp(value,min,max){
+
+    return Math.max(
+        min,
+        Math.min(max,value)
+    );
+
+}
+
+/* =========================================================
+   Sleep
+========================================================= */
+
+function sleep(ms){
+
+    return new Promise(resolve=>{
+
+        setTimeout(resolve,ms);
+
+    });
+
+}
+
+/* =========================================================
+   Version
+========================================================= */
+
+const DesktopUniverse={
+
+    version:"1.0.0",
+
+    build:"Part 1",
+
+    author:"Khuê + Lily"
+
+};
+
+console.table(DesktopUniverse);
+
+/* =========================================================
+   Ready
+========================================================= */
+
+console.log("✅ Desktop Universe Ready");
+
+/* =========================================================
+   End Part 1
+========================================================= *//* =========================================================
+   Part 2A
+   Advanced Start Menu UI
+========================================================= */
+
+/* =========================
+   Start Menu Layout Upgrade
+========================= */
+
+#start-menu{
+
+    display:flex;
+    flex-direction:column;
+
+    overflow:hidden;
+
+}
+
+/* =========================
+   Top Bar (Search + User)
+========================= */
+
+.start-top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:16px 18px;
+
+    border-bottom:1px solid rgba(255,255,255,.12);
+
+}
+
+.start-search{
+
+    flex:1;
+
+    margin-right:14px;
+
+    padding:10px 14px;
+
+    border-radius:12px;
+
+    border:none;
+
+    outline:none;
+
+    background:rgba(255,255,255,.12);
+
+    color:white;
+
+    backdrop-filter:blur(10px);
+
+}
+
+.start-search::placeholder{
+
+    color:rgba(255,255,255,.7);
+
+}
+
+.start-user{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:white;
+
+    font-size:13px;
+
+    padding:6px 10px;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.12);
+
+}
+
+/* =========================
+   Pinned Apps Section
+========================= */
+
+.start-section-title{
+
+    color:rgba(255,255,255,.8);
+
+    font-size:12px;
+
+    margin:14px 18px 8px;
+
+    letter-spacing:1px;
+
+}
+
+.start-grid{
+
+    padding:10px 18px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:12px;
+
+}
+
+/* =========================
+   App Tile (Enhanced)
+========================= */
+
+.start-app{
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:16px;
+
+    padding:12px;
+
+    text-align:center;
+
+    transition:.25s;
+
+    cursor:pointer;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.start-app:hover{
+
+    transform:translateY(-4px);
+
+    background:rgba(255,255,255,.16);
+
+    border:1px solid rgba(255,255,255,.2);
+
+}
+
+.start-app span{
+
+    font-size:28px;
+
+}
+
+.start-app p{
+
+    margin-top:6px;
+
+    font-size:12px;
+
+}
+
+/* =========================
+   Bottom Power Panel
+========================= */
+
+.start-bottom{
+
+    margin-top:auto;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    padding:12px;
+
+    border-top:1px solid rgba(255,255,255,.12);
+
+}
+
+.power-btn{
+
+    flex:1;
+
+    margin:0 6px;
+
+    padding:10px;
+
+    text-align:center;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:rgba(255,255,255,.10);
+
+    transition:.2s;
+
+    font-size:12px;
+
+}
+
+.power-btn:hover{
+
+    background:rgba(255,255,255,.18);
+
+    transform:scale(1.03);
+
+}/* =========================================================
+   Part 2A
+   Advanced Start Menu Logic
+========================================================= */
+
+const startMenuEl =
+document.getElementById("start-menu");
+
+/* =========================
+   Enhance Start Menu Structure
+   (inject UI parts)
+========================= */
+
+startMenuEl.innerHTML = `
+<div class="start-top">
+    <input class="start-search" placeholder="Search apps..." />
+    <div class="start-user">
+        👤 User
+    </div>
+</div>
+
+<div class="start-section-title">PINNED</div>
+
+<div class="start-grid" id="startGrid"></div>
+
+<div class="start-section-title">POWER</div>
+
+<div class="start-bottom">
+    <div class="power-btn">⏻ Shutdown</div>
+    <div class="power-btn">🔄 Restart</div>
+    <div class="power-btn">🌙 Sleep</div>
+</div>
+`;
+
+/* =========================
+   Apps Data (Pinned)
+========================= */
+
+const pinnedApps = [
+    { icon:"💻", name:"Computer" },
+    { icon:"🌐", name:"Browser" },
+    { icon:"🎨", name:"Paint" },
+    { icon:"🏰", name:"Maze" },
+    { icon:"🥤", name:"Vending" },
+    { icon:"☁️", name:"Sky" },
+    { icon:"⚙️", name:"Settings" },
+    { icon:"🗑️", name:"Recycle" }
+];
+
+/* =========================
+   Render Grid
+========================= */
+
+const grid = document.getElementById("startGrid");
+
+pinnedApps.forEach(app => {
+
+    const div = document.createElement("div");
+
+    div.className = "start-app";
+
+    div.innerHTML = `
+        <span>${app.icon}</span>
+        <p>${app.name}</p>
+    `;
+
+    div.onclick = () => {
+
+        notify(`${app.name} launching... 🚀`);
+
+        closeStart();
+
+    };
+
+    grid.appendChild(div);
+
+});
+
+/* =========================
+   Search Filter
+========================= */
+
+const search =
+document.querySelector(".start-search");
+
+search.addEventListener("input", (e)=>{
+
+    const value = e.target.value.toLowerCase();
+
+    document.querySelectorAll(".start-app").forEach(app => {
+
+        const text =
+        app.innerText.toLowerCase();
+
+        app.style.display =
+        text.includes(value) ? "block" : "none";
+
+    });
+
+});
+
+/* =========================
+   Power Buttons
+========================= */
+
+document.querySelectorAll(".power-btn")
+.forEach(btn=>{
+
+    btn.onclick = () => {
+
+        notify(`⚡ ${btn.textContent}`);
+
+        if(btn.textContent.includes("Shutdown")){
+
+            setTimeout(()=>{
+
+                document.body.style.opacity = "0";
+
+            },800);
+
+        }
+
+    };
+
+});/* =========================================================
+   Part 2B
+   Window System
+========================================================= */
+
+.window{
+
+    position:absolute;
+
+    width:420px;
+    height:300px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+
+    z-index:1000;
+
+}
+
+/* =========================
+   Window Top Bar
+========================= */
+
+.window-header{
+
+    height:42px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 10px;
+
+    cursor:grab;
+
+    background:rgba(255,255,255,.12);
+
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+.window-title{
+
+    color:white;
+
+    font-size:13px;
+
+}
+
+/* =========================
+   Window Buttons
+========================= */
+
+.window-controls{
+
+    display:flex;
+
+    gap:6px;
+
+}
+
+.win-btn{
+
+    width:14px;
+    height:14px;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+}
+
+.close{ background:#ff5f57; }
+.min{ background:#ffbd2e; }
+.max{ background:#28c840; }
+
+/* =========================
+   Window Body
+========================= */
+
+.window-body{
+
+    flex:1;
+
+    padding:12px;
+
+    color:white;
+
+    font-size:14px;
+
+    overflow:auto;
+
+}
+
+/* =========================
+   Dragging Effect
+========================= */
+
+.window.dragging{
+
+    opacity:.85;
+
+    transform:scale(1.01);
+
+}/* =========================================================
+   Part 2B
+   Window System Core
+========================================================= */
+
+let zIndex = 2000;
+
+/* =========================
+   Create Window
+========================= */
+
+function createWindow(title, content){
+
+    const win = document.createElement("div");
+
+    win.className = "window";
+
+    win.style.left = "100px";
+    win.style.top = "100px";
+
+    win.style.zIndex = ++zIndex;
+
+    win.innerHTML = `
+        <div class="window-header">
+            <div class="window-title">${title}</div>
+
+            <div class="window-controls">
+                <div class="win-btn close"></div>
+                <div class="win-btn min"></div>
+                <div class="win-btn max"></div>
+            </div>
+        </div>
+
+        <div class="window-body">
+            ${content}
+        </div>
+    `;
+
+    document.getElementById("window-layer")
+    .appendChild(win);
+
+    makeDraggable(win);
+
+    addWindowControls(win);
+
+}
+
+/* =========================
+   Drag System
+========================= */
+
+function makeDraggable(win){
+
+    const header = win.querySelector(".window-header");
+
+    let isDown = false;
+
+    let offsetX = 0;
+    let offsetY = 0;
+
+    header.addEventListener("mousedown",(e)=>{
+
+        isDown = true;
+
+        win.classList.add("dragging");
+
+        offsetX = e.clientX - win.offsetLeft;
+        offsetY = e.clientY - win.offsetTop;
+
+        win.style.zIndex = ++zIndex;
+
+    });
+
+    document.addEventListener("mousemove",(e)=>{
+
+        if(!isDown) return;
+
+        win.style.left = (e.clientX - offsetX) + "px";
+        win.style.top = (e.clientY - offsetY) + "px";
+
+    });
+
+    document.addEventListener("mouseup",()=>{
+
+        isDown = false;
+
+        win.classList.remove("dragging");
+
+    });
+
+}
+
+/* =========================
+   Window Controls
+========================= */
+
+function addWindowControls(win){
+
+    const closeBtn = win.querySelector(".close");
+    const minBtn = win.querySelector(".min");
+    const maxBtn = win.querySelector(".max");
+
+    closeBtn.onclick = ()=>{
+
+        win.remove();
+
+    };
+
+    minBtn.onclick = ()=>{
+
+        win.style.display = "none";
+
+        notify("Window minimized");
+
+    };
+
+    maxBtn.onclick = ()=>{
+
+        win.style.width = "90vw";
+        win.style.height = "80vh";
+        win.style.left = "5vw";
+        win.style.top = "5vh";
+
+    };
+
+}
+
+/* =========================
+   Open Apps Now Real Window
+========================= */
+
+function openApplication(app){
+
+    switch(app){
+
+        case "computer":
+
+            createWindow(
+                "Computer",
+                "<h2>💻 My Computer</h2><p>System is running...</p>"
+            );
+
+            break;
+
+        case "browser":
+
+            createWindow(
+                "Browser",
+                "<h2>🌐 Browser</h2><p>Coming soon...</p>"
+            );
+
+            break;
+
+        case "paint":
+
+            createWindow(
+                "Paint",
+                "<h2>🎨 Paint</h2><p>Drawing tool loading...</p>"
+            );
+
+            break;
+
+        case "maze":
+
+            createWindow(
+                "Maze",
+                "<h2>🏰 Maze Game</h2><p>Generating maze...</p>"
+            );
+
+            break;
+
+        case "vending":
+
+            createWindow(
+                "Vending Machine",
+                "<h2>🥤 Vending</h2><p>Select drink...</p>"
+            );
+
+            break;
+
+        case "sky":
+
+            createWindow(
+                "Sky",
+                "<h2>☁️ Sky Sandbox</h2><p>Weather loading...</p>"
+            );
+
+            break;
+
+        default:
+
+            notify("App not available");
+
+    }
+
+}/* =========================================================
+   Part 2C
+   Taskbar Active Apps + Window Focus
+========================================================= */
+
+.task-active{
+
+    background:rgba(255,255,255,.25) !important;
+
+    box-shadow:0 0 12px rgba(255,255,255,.25);
+
+}
+
+/* =========================
+   Window Focus State
+========================= */
+
+.window.active{
+
+    border:1px solid rgba(255,255,255,.5);
+
+    box-shadow:0 25px 70px rgba(0,0,0,.45);
+
+}
+
+/* =========================
+   Taskbar App Indicator
+========================= */
+
+.task-app{
+
+    padding:6px 10px;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.10);
+
+    color:white;
+
+    font-size:12px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.task-app:hover{
+
+    background:rgba(255,255,255,.22);
+
+}/* =========================================================
+   Part 2C
+   Taskbar + Focus System
+========================================================= */
+
+const runningApps =
+document.getElementById("running-apps");
+
+const openWindows = new Map();
+
+/* =========================
+   Focus Window
+========================= */
+
+function focusWindow(win){
+
+    document.querySelectorAll(".window")
+    .forEach(w => w.classList.remove("active"));
+
+    win.classList.add("active");
+
+    win.style.zIndex = ++zIndex;
+
+}
+
+/* =========================
+   Track Windows
+========================= */
+
+function registerWindow(win, appName){
+
+    openWindows.set(appName, win);
+
+    updateTaskbar();
+
+}
+
+/* =========================
+   Update Taskbar
+========================= */
+
+function updateTaskbar(){
+
+    runningApps.innerHTML = "";
+
+    openWindows.forEach((win, name)=>{
+
+        const div = document.createElement("div");
+
+        div.className = "task-app";
+
+        div.textContent = name;
+
+        div.onclick = ()=>{
+
+            win.style.display = "flex";
+
+            focusWindow(win);
+
+        };
+
+        runningApps.appendChild(div);
+
+    });
+
+}
+
+/* =========================
+   Hook into createWindow
+========================= */
+
+const oldCreateWindow = createWindow;
+
+createWindow = function(title, content){
+
+    const win = oldCreateWindow(title, content);
+
+    const winEl = document.querySelector(".window:last-child");
+
+    registerWindow(winEl, title);
+
+    focusWindow(winEl);
+
+    winEl.addEventListener("mousedown",()=>{
+
+        focusWindow(winEl);
+
+    });
+
+};
+
+/* =========================
+   Improve openApplication hook safety
+========================= */
+
+function safeRegister(appName, win){
+
+    openWindows.set(appName, win);
+
+    updateTaskbar();
+
+}
+
+/* =========================
+   Window Close Override Fix
+========================= */
+
+function addWindowControls(win){
+
+    const closeBtn = win.querySelector(".close");
+    const minBtn = win.querySelector(".min");
+    const maxBtn = win.querySelector(".max");
+
+    closeBtn.onclick = ()=>{
+
+        openWindows.forEach((w, key)=>{
+
+            if(w === win){
+
+                openWindows.delete(key);
+
+            }
+
+        });
+
+        win.remove();
+
+        updateTaskbar();
+
+    };
+
+    minBtn.onclick = ()=>{
+
+        win.style.display = "none";
+
+        notify("Window minimized");
+
+    };
+
+    maxBtn.onclick = ()=>{
+
+        win.style.width = "90vw";
+        win.style.height = "80vh";
+        win.style.left = "5vw";
+        win.style.top = "5vh";
+
+        focusWindow(win);
+
+    };
+
+}/* =========================================================
+   Part 2D
+   Resize + Snap + Better Window System
+========================================================= */
+
+/* =========================
+   Resize Handle
+========================= */
+
+.window::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:4px;
+    bottom:4px;
+
+    width:14px;
+    height:14px;
+
+    cursor:nwse-resize;
+
+    background:rgba(255,255,255,.35);
+
+    border-radius:4px;
+
+    opacity:.6;
+
+}
+
+/* =========================
+   Snapped Window State
+========================= */
+
+.window.snapped-left{
+
+    left:0 !important;
+
+    top:0 !important;
+
+    width:50vw !important;
+
+    height:100vh !important;
+
+    border-radius:0;
+
+}
+
+.window.snapped-right{
+
+    left:50vw !important;
+
+    top:0 !important;
+
+    width:50vw !important;
+
+    height:100vh !important;
+
+    border-radius:0;
+
+}/* =========================================================
+   Part 2D
+   Snap + Resize + Window Memory
+========================================================= */
+
+const windowMemoryKey = "window_memory";
+
+/* =========================
+   Load Memory
+========================= */
+
+function loadWindowMemory(){
+
+    try{
+
+        return JSON.parse(localStorage.getItem(windowMemoryKey)) || {};
+
+    }catch{
+
+        return {};
+
+    }
+
+}
+
+function saveWindowMemory(data){
+
+    localStorage.setItem(windowMemoryKey, JSON.stringify(data));
+
+}
+
+let windowMemory = loadWindowMemory();
+
+/* =========================
+   Save Window Position
+========================= */
+
+function saveWindowState(win, name){
+
+    windowMemory[name] = {
+
+        left: win.style.left,
+        top: win.style.top,
+        width: win.style.width,
+        height: win.style.height
+
+    };
+
+    saveWindowMemory(windowMemory);
+
+}
+
+/* =========================
+   Restore Window Position
+========================= */
+
+function restoreWindowState(win, name){
+
+    const data = windowMemory[name];
+
+    if(!data) return;
+
+    win.style.left = data.left;
+    win.style.top = data.top;
+    win.style.width = data.width;
+    win.style.height = data.height;
+
+}
+
+/* =========================
+   Extend makeDraggable (SNAP)
+========================= */
+
+const oldMakeDraggable = makeDraggable;
+
+makeDraggable = function(win){
+
+    oldMakeDraggable(win);
+
+    let snapped = false;
+
+    document.addEventListener("mousemove",(e)=>{
+
+        if(!win.classList.contains("dragging")) return;
+
+        const threshold = 20;
+
+        // Snap Left
+        if(e.clientX < threshold){
+
+            win.classList.add("snapped-left");
+
+            snapped = true;
+
+        }
+
+        // Snap Right
+        else if(e.clientX > window.innerWidth - threshold){
+
+            win.classList.add("snapped-right");
+
+            snapped = true;
+
+        }
+
+        else{
+
+            win.classList.remove("snapped-left");
+            win.classList.remove("snapped-right");
+
+            snapped = false;
+
+        }
+
+    });
+
+    document.addEventListener("mouseup",()=>{
+
+        if(snapped){
+
+            saveWindowState(win, "window");
+
+        }
+
+    });
+
+};
+
+/* =========================
+   Improve createWindow again
+========================= */
+
+const oldCreateWindow2 = createWindow;
+
+createWindow = function(title, content){
+
+    const win = oldCreateWindow2(title, content);
+
+    const winEl = document.querySelector(".window:last-child");
+
+    restoreWindowState(winEl, title);
+
+    winEl.addEventListener("mouseup",()=>{
+
+        saveWindowState(winEl, title);
+
+    });
+
+    return win;
+
+};
+
+/* =========================
+   Resize (simple version)
+========================= */
+
+document.addEventListener("mousedown",(e)=>{
+
+    if(!e.target.classList.contains("window")) return;
+
+    const win = e.target.closest(".window");
+
+    const rect = win.getBoundingClientRect();
+
+    const isResizeZone =
+        e.clientX > rect.right - 16 &&
+        e.clientY > rect.bottom - 16;
+
+    if(!isResizeZone) return;
+
+    let startX = e.clientX;
+    let startY = e.clientY;
+
+    let startW = rect.width;
+    let startH = rect.height;
+
+    function move(ev){
+
+        win.style.width =
+        startW + (ev.clientX - startX) + "px";
+
+        win.style.height =
+        startH + (ev.clientY - startY) + "px";
+
+    }
+
+    function up(){
+
+        document.removeEventListener("mousemove", move);
+
+        document.removeEventListener("mouseup", up);
+
+    }
+
+    document.addEventListener("mousemove", move);
+
+    document.addEventListener("mouseup", up);
+
+});/* =========================================================
+   Part 3
+   Paint App UI
+========================================================= */
+
+.paint-toolbar{
+
+    display:flex;
+
+    gap:10px;
+
+    padding:10px;
+
+    background:rgba(255,255,255,.12);
+
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+.paint-btn{
+
+    padding:6px 10px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    background:rgba(255,255,255,.18);
+
+    color:white;
+
+    font-size:12px;
+
+    transition:.2s;
+
+}
+
+.paint-btn:hover{
+
+    background:rgba(255,255,255,.3);
+
+}
+
+canvas{
+
+    background:white;
+
+    border-radius:12px;
+
+    display:block;
+
+    margin:10px auto;
+
+}/* =========================================================
+   Part 3
+   Paint App
+========================================================= */
+
+function openPaint(){
+
+    const content = `
+
+        <div class="paint-toolbar">
+
+            <button class="paint-btn" id="clearBtn">Clear</button>
+            <button class="paint-btn" id="black">Black</button>
+            <button class="paint-btn" id="red">Red</button>
+            <button class="paint-btn" id="blue">Blue</button>
+
+        </div>
+
+        <canvas id="paintCanvas" width="600" height="400"></canvas>
+
+    `;
+
+    const win = createWindow("Paint", content);
+
+    setTimeout(initPaint, 100);
+
+}
+
+/* =========================
+   Paint Logic
+========================= */
+
+function initPaint(){
+
+    const canvas = document.getElementById("paintCanvas");
+
+    const ctx = canvas.getContext("2d");
+
+    let drawing = false;
+
+    let color = "black";
+
+    canvas.addEventListener("mousedown",(e)=>{
+
+        drawing = true;
+
+        ctx.beginPath();
+
+        ctx.moveTo(e.offsetX, e.offsetY);
+
+    });
+
+    canvas.addEventListener("mousemove",(e)=>{
+
+        if(!drawing) return;
+
+        ctx.strokeStyle = color;
+
+        ctx.lineWidth = 3;
+
+        ctx.lineTo(e.offsetX, e.offsetY);
+
+        ctx.stroke();
+
+    });
+
+    canvas.addEventListener("mouseup",()=>{
+
+        drawing = false;
+
+    });
+
+    // Buttons
+
+    document.getElementById("clearBtn").onclick = ()=>{
+
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    };
+
+    document.getElementById("black").onclick = ()=> color="black";
+
+    document.getElementById("red").onclick = ()=> color="red";
+
+    document.getElementById("blue").onclick = ()=> color="blue";
+
+}/* =========================================================
+   Part 4
+   Maze Game UI
+========================================================= */
+
+.maze-wrap{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+
+}
+
+.maze-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(10,30px);
+
+    gap:2px;
+
+    margin-top:10px;
+
+}
+
+.cell{
+
+    width:30px;
+    height:30px;
+
+    border-radius:6px;
+
+}
+
+.wall{
+
+    background:#2c3e50;
+
+}
+
+.path{
+
+    background:#ecf0f1;
+
+}
+
+.player{
+
+    background:#3498db;
+
+}
+
+.goal{
+
+    background:#2ecc71;
+
+}/* =========================================================
+   Part 4
+   Maze Game
+========================================================= */
+
+function openMaze(){
+
+    const content = `
+        <div class="maze-wrap">
+
+            <h3>🏰 Maze Game</h3>
+
+            <div id="maze" class="maze-grid"></div>
+
+            <p>Use WASD or Arrow Keys</p>
+
+        </div>
+    `;
+
+    createWindow("Maze Game", content);
+
+    setTimeout(initMaze, 100);
+
+}
+
+/* =========================
+   Maze Data
+========================= */
+
+const size = 10;
+
+let player = { x:0, y:0 };
+
+let goal = { x:9, y:9 };
+
+/* simple maze (1 = wall, 0 = path) */
+
+const map = [
+
+[0,1,0,0,0,1,0,0,0,0],
+
+[0,1,0,1,0,1,0,1,1,0],
+
+[0,0,0,1,0,0,0,1,0,0],
+
+[1,1,0,1,1,1,0,1,0,1],
+
+[0,0,0,0,0,1,0,0,0,1],
+
+[0,1,1,1,0,1,1,1,0,0],
+
+[0,0,0,1,0,0,0,1,0,1],
+
+[1,1,0,1,1,1,0,1,0,1],
+
+[0,0,0,0,0,0,0,0,0,0],
+
+[0,1,1,1,1,1,1,1,1,0],
+
+];
+
+/* =========================
+   Render Maze
+========================= */
+
+function initMaze(){
+
+    const mazeEl = document.getElementById("maze");
+
+    function draw(){
+
+        mazeEl.innerHTML = "";
+
+        for(let y=0;y<size;y++){
+
+            for(let x=0;x<size;x++){
+
+                const cell = document.createElement("div");
+
+                cell.classList.add("cell");
+
+                if(map[y][x] === 1){
+
+                    cell.classList.add("wall");
+
+                }else{
+
+                    cell.classList.add("path");
+
+                }
+
+                if(player.x === x && player.y === y){
+
+                    cell.classList.add("player");
+
+                }
+
+                if(goal.x === x && goal.y === y){
+
+                    cell.classList.add("goal");
+
+                }
+
+                mazeEl.appendChild(cell);
+
+            }
+
+        }
+
+    }
+
+    draw();
+
+    document.addEventListener("keydown",(e)=>{
+
+        let nx = player.x;
+        let ny = player.y;
+
+        if(e.key === "w" || e.key === "ArrowUp") ny--;
+        if(e.key === "s" || e.key === "ArrowDown") ny++;
+        if(e.key === "a" || e.key === "ArrowLeft") nx--;
+        if(e.key === "d" || e.key === "ArrowRight") nx++;
+
+        if(map[ny] && map[ny][nx] === 0){
+
+            player.x = nx;
+            player.y = ny;
+
+            draw();
+
+        }
+
+        if(player.x === goal.x && player.y === goal.y){
+
+            notify("🎉 You escaped the maze!");
+
+        }
+
+    });
+
+}case "maze":
+
+    openMaze();
+
+    break;/* =========================================================
+   Part 5
+   Settings App UI
+========================================================= */
+
+.settings-wrap{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.setting-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:10px 12px;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.12);
+
+    color:white;
+
+}
+
+.setting-title{
+
+    font-size:13px;
+
+}
+
+.setting-btn{
+
+    padding:6px 10px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    background:rgba(255,255,255,.18);
+
+    color:white;
+
+    font-size:12px;
+
+    transition:.2s;
+
+}
+
+.setting-btn:hover{
+
+    background:rgba(255,255,255,.3);
+
+}/* =========================================================
+   Part 5
+   Settings App
+========================================================= */
+
+function openSettings(){
+
+    const content = `
+
+        <div class="settings-wrap">
+
+            <div class="setting-item">
+                <div class="setting-title">🌗 Theme</div>
+                <button class="setting-btn" id="toggleTheme">Toggle</button>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-title">🖼 Wallpaper</div>
+                <button class="setting-btn" id="changeWallpaper">Change</button>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-title">🔊 Sound</div>
+                <button class="setting-btn" id="toggleSound">Toggle</button>
+            </div>
+
+        </div>
+
+    `;
+
+    createWindow("Settings", content);
+
+    setTimeout(initSettings, 100);
+
+}
+
+/* =========================
+   Settings State
+========================= */
+
+let settings = loadData();
+
+if(!settings.theme){
+
+    settings.theme = "light";
+
+}
+
+/* =========================
+   Apply Theme
+========================= */
+
+function applyTheme(){
+
+    if(settings.theme === "dark"){
+
+        document.body.style.filter = "invert(1) hue-rotate(180deg)";
+
+    }else{
+
+        document.body.style.filter = "none";
+
+    }
+
+}
+
+/* =========================
+   Init Settings
+========================= */
+
+function initSettings(){
+
+    document.getElementById("toggleTheme")
+    .onclick = ()=>{
+
+        settings.theme =
+        settings.theme === "dark" ? "light" : "dark";
+
+        saveData(settings);
+
+        applyTheme();
+
+        notify("Theme changed");
+
+    };
+
+    document.getElementById("changeWallpaper")
+    .onclick = ()=>{
+
+        const colors = [
+            "#6a9cff",
+            "#ff7aa2",
+            "#7affc5",
+            "#ffd27a",
+            "#c07aff"
+        ];
+
+        const color =
+        colors[Math.floor(Math.random()*colors.length)];
+
+        document.getElementById("wallpaper").style.background =
+        `linear-gradient(160deg, ${color}, #ffffff)`;
+
+        notify("Wallpaper changed");
+
+    };
+
+    document.getElementById("toggleSound")
+    .onclick = ()=>{
+
+        settings.sound = !settings.sound;
+
+        saveData(settings);
+
+        notify("Sound toggled");
+
+    };
+
+}
+
+/* =========================
+   Hook Open App
+========================= */
+
+function openApplication(app){
+
+    switch(app){
+
+        case "maze":
+            openMaze();
+            break;
+
+        case "paint":
+            openPaint();
+            break;
+
+        case "computer":
+            createWindow("Computer","<h3>System OK</h3>");
+            break;
+
+        case "browser":
+            createWindow("Browser","<h3>Coming soon</h3>");
+            break;
+
+        case "vending":
+            createWindow("Vending","<h3>Drink System</h3>");
+            break;
+
+        case "sky":
+            createWindow("Sky","<h3>Weather Engine</h3>");
+            break;
+
+        case "paint":
+            openPaint();
+            break;
+
+        case "settings":
+            openSettings();
+            break;
+
+        default:
+            notify("App not ready");
+
+    }
+
+}<div class="icon" id="settings">
+    <div class="icon-img">⚙️</div>
+    <div class="icon-text">Settings</div>
+</div>/* =========================================================
+   Part 6
+   Vending Machine UI
+========================================================= */
+
+.vending-wrap{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+    color:white;
+
+}
+
+.vending-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:10px;
+
+}
+
+.drink{
+
+    padding:12px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.12);
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.drink:hover{
+
+    transform:translateY(-3px);
+
+    background:rgba(255,255,255,.22);
+
+}
+
+.money-bar{
+
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+}
+
+.money{
+
+    padding:6px 10px;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.18);
+
+    cursor:pointer;
+
+    font-size:12px;
+
+}
+
+.machine-screen{
+
+    padding:10px;
+
+    border-radius:12px;
+
+    background:rgba(0,0,0,.25);
+
+    min-height:60px;
+
+}/* =========================================================
+   Part 6
+   Vending Machine
+========================================================= */
+
+function openVending(){
+
+    const content = `
+
+        <div class="vending-wrap">
+
+            <div class="machine-screen" id="screen">
+                Insert money...
+            </div>
+
+            <div class="money-bar">
+
+                <div class="money" data-money="1000">1K</div>
+                <div class="money" data-money="2000">2K</div>
+                <div class="money" data-money="5000">5K</div>
+                <div class="money" data-money="10000">10K</div>
+
+            </div>
+
+            <div class="vending-grid">
+
+                <div class="drink" data-name="Coke">🥤 Coke</div>
+                <div class="drink" data-name="Pepsi">🥤 Pepsi</div>
+                <div class="drink" data-name="Fanta">🥤 Fanta</div>
+                <div class="drink" data-name="Tea">🍵 Tea</div>
+                <div class="drink" data-name="Coffee">☕ Coffee</div>
+                <div class="drink" data-name="Water">💧 Water</div>
+
+            </div>
+
+        </div>
+
+    `;
+
+    createWindow("Vending Machine", content);
+
+    setTimeout(initVending,100);
+
+}
+
+/* =========================
+   State
+========================= */
+
+let balance = 0;
+
+/* =========================
+   Init
+========================= */
+
+function initVending(){
+
+    const screen =
+    document.getElementById("screen");
+
+    /* money */
+
+    document.querySelectorAll(".money")
+    .forEach(btn=>{
+
+        btn.onclick = ()=>{
+
+            balance += parseInt(btn.dataset.money);
+
+            screen.textContent =
+            `Balance: ${balance}₫`;
+
+            notify(`Inserted ${btn.dataset.money}`);
+
+        };
+
+    });
+
+    /* drinks */
+
+    document.querySelectorAll(".drink")
+    .forEach(drink=>{
+
+        drink.onclick = ()=>{
+
+            const name = drink.dataset.name;
+
+            const price = 5000;
+
+            if(balance < price){
+
+                screen.textContent =
+                "Not enough money!";
+
+                return;
+
+            }
+
+            balance -= price;
+
+            screen.textContent =
+            `Enjoy your ${name} 🍹`;
+
+            notify(`${name} dispensed`);
+
+            setTimeout(()=>{
+
+                notify("🍾 Bottle dropped!");
+
+            },500);
+
+        };
+
+    });
+
+}case "vending":
+    openVending();
+    break;<div class="icon" id="vending">
+    <div class="icon-img">🥤</div>
+    <div class="icon-text">Vending</div>
+</div>/* =========================================================
+   Part 7
+   Browser UI
+========================================================= */
+
+.browser-wrap{
+
+    display:flex;
+
+    flex-direction:column;
+
+    height:100%;
+
+    color:white;
+
+}
+
+.browser-bar{
+
+    display:flex;
+
+    gap:8px;
+
+    padding:10px;
+
+    background:rgba(255,255,255,.12);
+
+    border-radius:12px;
+
+}
+
+.browser-bar input{
+
+    flex:1;
+
+    padding:8px 10px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.18);
+
+    color:white;
+
+}
+
+.browser-btn{
+
+    padding:8px 10px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    background:rgba(255,255,255,.18);
+
+    color:white;
+
+    transition:.2s;
+
+}
+
+.browser-btn:hover{
+
+    background:rgba(255,255,255,.3);
+
+}
+
+.browser-view{
+
+    flex:1;
+
+    margin-top:10px;
+
+    border-radius:12px;
+
+    background:rgba(0,0,0,.2);
+
+    padding:10px;
+
+    overflow:auto;
+
+}/* =========================================================
+   Part 7
+   Mini Browser
+========================================================= */
+
+function openBrowser(){
+
+    const content = `
+
+        <div class="browser-wrap">
+
+            <div class="browser-bar">
+
+                <input id="urlInput" placeholder="Search or enter URL..." />
+
+                <button class="browser-btn" id="goBtn">Go</button>
+
+                <button class="browser-btn" id="homeBtn">Home</button>
+
+            </div>
+
+            <div class="browser-view" id="browserView">
+                Welcome to Mini Browser 🌐
+            </div>
+
+        </div>
+
+    `;
+
+    createWindow("Browser", content);
+
+    setTimeout(initBrowser,100);
+
+}
+
+/* =========================
+   Pages giả lập
+========================= */
+
+const pages = {
+
+    "home": `
+        <h2>🏠 Home Page</h2>
+        <p>Welcome to Desktop Universe Browser</p>
+    `,
+
+    "cat": `
+        <h2>🐱 Cat Page</h2>
+        <p>Meow meow internet</p>
+    `,
+
+    "game": `
+        <h2>🎮 Game Page</h2>
+        <p>Mini games loading...</p>
+    `,
+
+    "help": `
+        <h2>❓ Help</h2>
+        <p>Try: home, cat, game</p>
+    `
+
+};
+
+/* =========================
+   Init Browser
+========================= */
+
+function initBrowser(){
+
+    const input =
+    document.getElementById("urlInput");
+
+    const view =
+    document.getElementById("browserView");
+
+    const goBtn =
+    document.getElementById("goBtn");
+
+    const homeBtn =
+    document.getElementById("homeBtn");
+
+    function loadPage(name){
+
+        view.innerHTML =
+        pages[name] || `<h2>404</h2><p>Page not found</p>`;
+
+    }
+
+    goBtn.onclick = ()=>{
+
+        const val = input.value.trim().toLowerCase();
+
+        loadPage(val);
+
+        notify(`Opened: ${val}`);
+
+    };
+
+    homeBtn.onclick = ()=>{
+
+        loadPage("home");
+
+    };
+
+}case "browser":
+    openBrowser();
+    break;<div class="icon" id="browser">
+    <div class="icon-img">🌐</div>
+    <div class="icon-text">Browser</div>
+</div>/* =========================================================
+   Part 8
+   Sky Sandbox UI
+========================================================= */
+
+.sky-wrap{
+
+    position:relative;
+
+    width:100%;
+
+    height:100%;
+
+    overflow:hidden;
+
+}
+
+.sky-item{
+
+    position:absolute;
+
+    font-size:28px;
+
+    cursor:grab;
+
+    user-select:none;
+
+    transition:transform .2s;
+
+}
+
+.sky-item:active{
+
+    cursor:grabbing;
+
+    transform:scale(1.1);
+
+}
+
+/* Sky background modes */
+
+.sky-day{
+
+    background:linear-gradient(#6aa9ff,#bfe3ff);
+
+}
+
+.sky-night{
+
+    background:linear-gradient(#0b1a3a,#1b2d5a);
+
+}/* =========================================================
+   Part 8
+   Sky Sandbox
+========================================================= */
+
+function openSky(){
+
+    const content = `
+
+        <div class="sky-wrap sky-day" id="skyWrap">
+
+        </div>
+
+    `;
+
+    createWindow("Sky Sandbox", content);
+
+    setTimeout(initSky,100);
+
+}
+
+/* =========================
+   Objects
+========================= */
+
+const skyObjects = [
+    "☀️","🌙","☁️","☁️","☁️",
+    "🌧️","⚡","🛸","☄️","🎆"
+];
+
+/* =========================
+   Init Sky
+========================= */
+
+function initSky(){
+
+    const wrap =
+    document.getElementById("skyWrap");
+
+    /* create objects */
+
+    skyObjects.forEach(obj=>{
+
+        const el = document.createElement("div");
+
+        el.className = "sky-item";
+
+        el.textContent = obj;
+
+        el.style.left =
+        Math.random()*80 + "%";
+
+        el.style.top =
+        Math.random()*80 + "%";
+
+        wrap.appendChild(el);
+
+        makeDraggableSky(el);
+
+    });
+
+    /* click background toggle day/night */
+
+    wrap.addEventListener("dblclick",()=>{
+
+        if(wrap.classList.contains("sky-day")){
+
+            wrap.classList.remove("sky-day");
+
+            wrap.classList.add("sky-night");
+
+            notify("🌙 Night mode");
+
+        }else{
+
+            wrap.classList.remove("sky-night");
+
+            wrap.classList.add("sky-day");
+
+            notify("☀️ Day mode");
+
+        }
+
+    });
+
+}
+
+/* =========================
+   Drag System
+========================= */
+
+function makeDraggableSky(el){
+
+    let isDown = false;
+
+    let offsetX = 0;
+
+    let offsetY = 0;
+
+    el.addEventListener("mousedown",(e)=>{
+
+        isDown = true;
+
+        offsetX = e.clientX - el.offsetLeft;
+
+        offsetY = e.clientY - el.offsetTop;
+
+    });
+
+    document.addEventListener("mousemove",(e)=>{
+
+        if(!isDown) return;
+
+        el.style.left =
+        (e.clientX - offsetX) + "px";
+
+        el.style.top =
+        (e.clientY - offsetY) + "px";
+
+    });
+
+    document.addEventListener("mouseup",()=>{
+
+        isDown = false;
+
+    });
+
+}case "sky":
+    openSky();
+    break;<div class="icon" id="sky">
+    <div class="icon-img">☁️</div>
+    <div class="icon-text">Sky</div>
+</div>/* =========================================================
+   Part 9
+   Maze V2 (Advanced)
+========================================================= */
+
+.maze-v2-wrap{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:white;
+
+}
+
+.maze-v2-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(12,24px);
+
+    gap:2px;
+
+    position:relative;
+
+}
+
+.cell-v2{
+
+    width:24px;
+
+    height:24px;
+
+    border-radius:4px;
+
+}
+
+.wall-v2{ background:#2c3e50; }
+
+.path-v2{ background:#ecf0f1; }
+
+.player-v2{ background:#3498db; }
+
+.enemy-v2{ background:#e74c3c; }
+
+.goal-v2{ background:#2ecc71; }
+
+/* fog effect */
+
+.fog{
+
+    position:absolute;
+
+    inset:0;
+
+    background:radial-gradient(circle at center,
+        transparent 60px,
+        rgba(0,0,0,.85) 140px);
+
+    pointer-events:none;
+
+}/* =========================================================
+   Part 9
+   Maze V2
+========================================================= */
+
+function openMazeV2(){
+
+    const content = `
+
+        <div class="maze-v2-wrap">
+
+            <h3>🏰 Maze V2</h3>
+
+            <div id="mazeV2" class="maze-v2-grid"></div>
+
+        </div>
+
+    `;
+
+    createWindow("Maze V2", content);
+
+    setTimeout(initMazeV2,100);
+
+}
+
+/* =========================
+   Map 12x12
+========================= */
+
+const sizeV2 = 12;
+
+let playerV2 = {x:0,y:0};
+
+let enemy = {x:11,y:11};
+
+let goalV2 = {x:11,y:0};
+
+/* 0 path / 1 wall */
+
+const mapV2 = Array.from({length:sizeV2},(_,y)=>
+
+    Array.from({length:sizeV2},(_,x)=>
+
+        Math.random() > 0.25 ? 0 : 1
+
+    )
+
+);
+
+/* force start/end */
+
+mapV2[0][0]=0;
+
+mapV2[11][11]=0;
+
+mapV2[11][0]=0;
+
+/* =========================
+   Init Maze V2
+========================= */
+
+function initMazeV2(){
+
+    const maze = document.getElementById("mazeV2");
+
+    const fog = document.createElement("div");
+
+    fog.className = "fog";
+
+    maze.appendChild(fog);
+
+    function draw(){
+
+        maze.innerHTML = "";
+
+        maze.appendChild(fog);
+
+        for(let y=0;y<sizeV2;y++){
+
+            for(let x=0;x<sizeV2;x++){
+
+                const c = document.createElement("div");
+
+                c.className = "cell-v2";
+
+                if(mapV2[y][x]===1){
+
+                    c.classList.add("wall-v2");
+
+                }else{
+
+                    c.classList.add("path-v2");
+
+                }
+
+                if(playerV2.x===x && playerV2.y===y){
+
+                    c.classList.add("player-v2");
+
+                }
+
+                if(enemy.x===x && enemy.y===y){
+
+                    c.classList.add("enemy-v2");
+
+                }
+
+                if(goalV2.x===x && goalV2.y===y){
+
+                    c.classList.add("goal-v2");
+
+                }
+
+                maze.appendChild(c);
+
+            }
+
+        }
+
+    }
+
+    draw();
+
+    /* =========================
+       Movement
+    ========================= */
+
+    document.addEventListener("keydown",(e)=>{
+
+        let nx = playerV2.x;
+
+        let ny = playerV2.y;
+
+        if(e.key==="w") ny--;
+        if(e.key==="s") ny++;
+        if(e.key==="a") nx--;
+        if(e.key==="d") nx++;
+
+        if(mapV2[ny]?.[nx]===0){
+
+            playerV2.x=nx;
+
+            playerV2.y=ny;
+
+        }
+
+        /* win */
+
+        if(playerV2.x===goalV2.x &&
+           playerV2.y===goalV2.y){
+
+            notify("🎉 Level Cleared!");
+
+        }
+
+        draw();
+
+    });
+
+    /* =========================
+       Enemy AI
+    ========================= */
+
+    setInterval(()=>{
+
+        let dx = playerV2.x - enemy.x;
+
+        let dy = playerV2.y - enemy.y;
+
+        if(Math.abs(dx)>Math.abs(dy)){
+
+            enemy.x += dx>0 ? 1 : -1;
+
+        }else{
+
+            enemy.y += dy>0 ? 1 : -1;
+
+        }
+
+        draw();
+
+        if(enemy.x===playerV2.x &&
+           enemy.y===playerV2.y){
+
+            notify("💀 Caught by enemy!");
+
+            playerV2 = {x:0,y:0};
+
+        }
+
+    },700);
+
+}/* =========================================================
+   Part 10
+   Economy + Inventory UI
+========================================================= */
+
+.economy-wrap{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+    color:white;
+
+}
+
+.wallet-bar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:10px 12px;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.12);
+
+}
+
+.inventory-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:10px;
+
+}
+
+.item{
+
+    padding:10px;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.12);
+
+    text-align:center;
+
+    font-size:12px;
+
+}
+
+.shop-btn{
+
+    padding:8px 10px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    background:rgba(255,255,255,.18);
+
+    color:white;
+
+}/* =========================================================
+   Part 10
+   Economy + Inventory System
+========================================================= */
+
+let gameState = loadData();
+
+if(!gameState.money){
+
+    gameState.money = 10000;
+
+}
+
+if(!gameState.inventory){
+
+    gameState.inventory = [];
+
+}
+
+saveData(gameState);
+
+/* =========================
+   Save Helper
+========================= */
+
+function updateState(){
+
+    saveData(gameState);
+
+}
+
+/* =========================
+   Add Money
+========================= */
+
+function addMoney(amount){
+
+    gameState.money += amount;
+
+    updateState();
+
+}
+
+/* =========================
+   Spend Money
+========================= */
+
+function spendMoney(amount){
+
+    if(gameState.money < amount){
+
+        notify("❌ Not enough money");
+
+        return false;
+
+    }
+
+    gameState.money -= amount;
+
+    updateState();
+
+    return true;
+
+}
+
+/* =========================
+   Inventory Add
+========================= */
+
+function addItem(item){
+
+    gameState.inventory.push(item);
+
+    updateState();
+
+}
+
+/* =========================
+   Open Economy App
+========================= */
+
+function openEconomy(){
+
+    const content = `
+
+        <div class="economy-wrap">
+
+            <div class="wallet-bar">
+
+                <div>💰 Money: ${gameState.money}₫</div>
+
+                <button class="shop-btn" id="earnBtn">+ Earn 1000</button>
+
+            </div>
+
+            <h4>🎒 Inventory</h4>
+
+            <div class="inventory-grid" id="invGrid"></div>
+
+        </div>
+
+    `;
+
+    createWindow("Economy", content);
+
+    setTimeout(initEconomy,100);
+
+}
+
+/* =========================
+   Init Economy
+========================= */
+
+function initEconomy(){
+
+    const inv = document.getElementById("invGrid");
+
+    function render(){
+
+        inv.innerHTML = "";
+
+        gameState.inventory.forEach(item=>{
+
+            const div = document.createElement("div");
+
+            div.className = "item";
+
+            div.textContent = item;
+
+            inv.appendChild(div);
+
+        });
+
+    }
+
+    render();
+
+    document.getElementById("earnBtn").onclick = ()=>{
+
+        addMoney(1000);
+
+        gameState.money = gameState.money;
+
+        notify("💰 +1000 earned");
+
+        openEconomy();
+
+    };
+
+}if(!spendMoney(price)) return;
+
+addItem(name);/* auto save full state */
+
+setInterval(()=>{
+
+    saveData(gameState);
+
+},3000);case "economy":
+    openEconomy();
+    break;
